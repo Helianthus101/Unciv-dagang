@@ -1,0 +1,231 @@
+name: Build Unciv Dagang
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode Unciv dan pasang sistem dagang
+        run: |
+          git init -q src && cd src
+          git remote add origin https://github.com/yairm210/Unciv.git
+          git fetch -q --depth 1 origin b5231a0fb812d0ed7cf33195592f290ff4fb8e89
+          git checkout -q FETCH_HEAD
+          base64 -d > ../trade.patch <<'EOF'
+          ZGlmZiAtLWdpdCBhL2FuZHJvaWQvYXNzZXRzL2pzb25zL0NpdiBWIC0gR29kcyAmIEtpbmdzL1Vu
+          aXRzLmpzb24gYi9hbmRyb2lkL2Fzc2V0cy9qc29ucy9DaXYgViAtIEdvZHMgJiBLaW5ncy9Vbml0
+          cy5qc29uCmluZGV4IDY5NDllYmIuLjY2NmQ3NTMgMTAwNjQ0Ci0tLSBhL2FuZHJvaWQvYXNzZXRz
+          L2pzb25zL0NpdiBWIC0gR29kcyAmIEtpbmdzL1VuaXRzLmpzb24JCisrKyBiL2FuZHJvaWQvYXNz
+          ZXRzL2pzb25zL0NpdiBWIC0gR29kcyAmIEtpbmdzL1VuaXRzLmpzb24JCkBAIC0xNTcsNiArMTU3
+          LDIyIEBACiAJCSJ1cGdyYWRlc1RvIjogIkNyb3NzYm93bWFuIiwKIAkJImF0dGFja1NvdW5kIjog
+          ImFycm93IgogCX0sCisJeworCQkibmFtZSI6ICJDYXJhdmFuIiwKKwkJInVuaXRUeXBlIjogIkNp
+          dmlsaWFuIiwKKwkJIm1vdmVtZW50IjogMywKKwkJImNvc3QiOiA3NSwKKwkJInJlcXVpcmVkVGVj
+          aCI6ICJBbmltYWwgSHVzYmFuZHJ5IiwKKwkJInVuaXF1ZXMiOiBbIlRyYWRlIFVuaXQiLCAiVW5h
+          dmFpbGFibGUgPGZvciBbQUkgcGxheWVyXSBDaXZpbGl6YXRpb25zPiIsICJNYXkgZW50ZXIgZm9y
+          ZWlnbiB0aWxlcyB3aXRob3V0IG9wZW4gYm9yZGVycyJdCisJfSwKKwl7CisJCSJuYW1lIjogIkNh
+          cmdvIFNoaXAiLAorCQkidW5pdFR5cGUiOiAiQ2l2aWxpYW4gV2F0ZXIiLAorCQkibW92ZW1lbnQi
+          OiA1LAorCQkiY29zdCI6IDEwMCwKKwkJInJlcXVpcmVkVGVjaCI6ICJTYWlsaW5nIiwKKwkJInVu
+          aXF1ZXMiOiBbIlRyYWRlIFVuaXQiLCAiVW5hdmFpbGFibGUgPGZvciBbQUkgcGxheWVyXSBDaXZp
+          bGl6YXRpb25zPiIsICJNYXkgZW50ZXIgZm9yZWlnbiB0aWxlcyB3aXRob3V0IG9wZW4gYm9yZGVy
+          cyIsICJDYW5ub3QgZW50ZXIgb2NlYW4gdGlsZXMgPGJlZm9yZSBkaXNjb3ZlcmluZyBbQXN0cm9u
+          b215XT4iXQorCX0sCiAJewogCQkibmFtZSI6ICJXb3JrIEJvYXRzIiwKIAkJInVuaXRUeXBlIjog
+          IkNpdmlsaWFuIFdhdGVyIiwKZGlmZiAtLWdpdCBhL2FuZHJvaWQvYnVpbGQuZ3JhZGxlLmt0cyBi
+          L2FuZHJvaWQvYnVpbGQuZ3JhZGxlLmt0cwppbmRleCAwYmU2YzUxLi43NGI0YTM2IDEwMDY0NAot
+          LS0gYS9hbmRyb2lkL2J1aWxkLmdyYWRsZS5rdHMKKysrIGIvYW5kcm9pZC9idWlsZC5ncmFkbGUu
+          a3RzCkBAIC01Miw2ICs1Miw3IEBAIGFuZHJvaWQgewogICAgIGJ1aWxkVHlwZXMgewogICAgICAg
+          ICBkZWJ1ZyB7CiAgICAgICAgICAgICBpc0RlYnVnZ2FibGUgPSB0cnVlCisgICAgICAgICAgICBh
+          cHBsaWNhdGlvbklkU3VmZml4ID0gIi50cmFkZSIKICAgICAgICAgfQogICAgICAgICByZWxlYXNl
+          IHsKICAgICAgICAgICAgIC8vIElmIHlvdSBtYWtlIHRoaXMgdHJ1ZSB5b3UgZ2V0IGEgdmVyc2lv
+          biBvZiB0aGUgZ2FtZSB0aGF0IGp1c3QgZmxhdC1vdXQgZG9lc24ndCBydW4KZGlmZiAtLWdpdCBh
+          L2FuZHJvaWQvcmVzL3ZhbHVlcy9zdHJpbmdzLnhtbCBiL2FuZHJvaWQvcmVzL3ZhbHVlcy9zdHJp
+          bmdzLnhtbAppbmRleCA3ODRjNWFhLi5hYTc2NTNiIDEwMDY0NAotLS0gYS9hbmRyb2lkL3Jlcy92
+          YWx1ZXMvc3RyaW5ncy54bWwKKysrIGIvYW5kcm9pZC9yZXMvdmFsdWVzL3N0cmluZ3MueG1sCkBA
+          IC0zLDcgKzMsNyBAQAogICAgIDwhLS0KICAgICAgICAgS25vd24gTGludCB3YXJuaW5nOiBNaXNz
+          aW5nVHJhbnNsYXRpb24uIFllcywgX2ZyXyBpcyBpbmNvbXBsZXRlLiBTdXBwcmVzc2VkIGluIGFu
+          ZHJvaWQvYnVpbGQuZ3JhZGxlLmt0cwogICAgIC0tPgotICAgIDxzdHJpbmcgbmFtZT0iYXBwX25h
+          bWUiPlVuY2l2PC9zdHJpbmc+CisgICAgPHN0cmluZyBuYW1lPSJhcHBfbmFtZSI+VW5jaXYgRGFn
+          YW5nPC9zdHJpbmc+CiAgICAgPHN0cmluZyBuYW1lPSJOb3RpZnlfWW91clR1cm5fU2hvcnQiPlVu
+          Y2l2IC0gSXRcJ3MgeW91ciB0dXJuITwvc3RyaW5nPgogICAgIDxzdHJpbmcgbmFtZT0iTm90aWZ5
+          X1lvdXJUdXJuX0xvbmciPllvdXIgZnJpZW5kcyBhcmUgd2FpdGluZyBmb3IgeW91ciB0dXJuIGlu
+          IFtnYW1lTmFtZV0uPC9zdHJpbmc+CiAgICAgPHN0cmluZyBuYW1lPSJOb3RpZnlfRXJyb3JfU2hv
+          cnQiPkFuIGVycm9yIGhhcyBvY2N1cnJlZDwvc3RyaW5nPgpkaWZmIC0tZ2l0IGEvY29yZS9zcmMv
+          Y29tL3VuY2l2L2xvZ2ljL21hcC9tYXB1bml0L01hcFVuaXQua3QgYi9jb3JlL3NyYy9jb20vdW5j
+          aXYvbG9naWMvbWFwL21hcHVuaXQvTWFwVW5pdC5rdAppbmRleCBlNzU1YTAzLi5kMWI3MjJiIDEw
+          MDY0NAotLS0gYS9jb3JlL3NyYy9jb20vdW5jaXYvbG9naWMvbWFwL21hcHVuaXQvTWFwVW5pdC5r
+          dAorKysgYi9jb3JlL3NyYy9jb20vdW5jaXYvbG9naWMvbWFwL21hcHVuaXQvTWFwVW5pdC5rdApA
+          QCAtMzE0LDcgKzMxNCw3IEBAIGNsYXNzIE1hcFVuaXQgOiBJc1BhcnRPZkdhbWVJbmZvU2VyaWFs
+          aXphdGlvbiB7CiAgICAgICAgICAgICAgICAgIXRpbGUuaXNNYXJrZWRGb3JDcmVhdGVzT25lSW1w
+          cm92ZW1lbnQoKQogICAgICAgICApIHJldHVybiBmYWxzZQogICAgICAgICBpZiAoaW5jbHVkZU90
+          aGVyRXNjb3J0VW5pdCAmJiBpc0VzY29ydGluZygpICYmICFnZXRPdGhlckVzY29ydFVuaXQoKSEh
+          LmlzSWRsZShmYWxzZSkpIHJldHVybiBmYWxzZQotICAgICAgICByZXR1cm4gIShpc0ZvcnRpZmll
+          ZCgpIHx8IGlzRXhwbG9yaW5nKCkgfHwgaXNTbGVlcGluZygpIHx8IGlzQXV0b21hdGVkKCkgfHwg
+          aXNNb3ZpbmcoKSB8fCBpc0d1YXJkaW5nKCkpCisgICAgICAgIHJldHVybiAhKGlzRm9ydGlmaWVk
+          KCkgfHwgaXNFeHBsb3JpbmcoKSB8fCBpc1NsZWVwaW5nKCkgfHwgaXNBdXRvbWF0ZWQoKSB8fCBp
+          c01vdmluZygpIHx8IGlzR3VhcmRpbmcoKSB8fCBUcmFkZVJvdXRlcy5pc1RyYWRpbmcodGhpcykp
+          CiAgICAgfQogCiAgICAgQFJlYWRvbmx5IGZ1biBnZXRVbmlxdWVzKCk6IFNlcXVlbmNlPFVuaXF1
+          ZT4gPSB0ZW1wVW5pcXVlc01hcC5nZXRBbGxVbmlxdWVzKCkKQEAgLTkxMiw2ICs5MTIsMTAgQEAg
+          Y2xhc3MgTWFwVW5pdCA6IElzUGFydE9mR2FtZUluZm9TZXJpYWxpemF0aW9uIHsKICAgICBmdW4g
+          ZG9BY3Rpb24oKSB7CiAgICAgICAgIGlmIChhY3Rpb24gPT0gbnVsbCAmJiAhaXNBdXRvbWF0ZWQo
+          KSkgcmV0dXJuCiAgICAgICAgIGlmICghaGFzTW92ZW1lbnQoKSkgcmV0dXJuICAvLyBXZSd2ZSBh
+          bHJlYWR5IGRvbmUgc3R1ZmYgdGhpcyB0dXJuLCBhbmQgY2FuJ3QgZG8gYW55IG1vcmUgc3R1ZmYK
+          KyAgICAgICAgaWYgKFRyYWRlUm91dGVzLmlzVHJhZGluZyh0aGlzKSkgeworICAgICAgICAgICAg
+          VHJhZGVSb3V0ZXMubW92ZSh0aGlzKQorICAgICAgICAgICAgcmV0dXJuCisgICAgICAgIH0KICAg
+          ICAgICAgaWYgKGlzRXNjb3J0aW5nKCkgJiYgIWdldE90aGVyRXNjb3J0VW5pdCgpISEuaGFzTW92
+          ZW1lbnQoKSkgcmV0dXJuCiAKICAgICAgICAgdmFsIGVuZW15VW5pdHNJbldhbGtpbmdEaXN0YW5j
+          ZSA9IG1vdmVtZW50LmdldERpc3RhbmNlVG9UaWxlcygpLmtleXMKZGlmZiAtLWdpdCBhL2NvcmUv
+          c3JjL2NvbS91bmNpdi9sb2dpYy9tYXAvbWFwdW5pdC9UcmFkZVJvdXRlcy5rdCBiL2NvcmUvc3Jj
+          L2NvbS91bmNpdi9sb2dpYy9tYXAvbWFwdW5pdC9UcmFkZVJvdXRlcy5rdApuZXcgZmlsZSBtb2Rl
+          IDEwMDY0NAppbmRleCAwMDAwMDAwLi41MzQ1MWQ0Ci0tLSAvZGV2L251bGwKKysrIGIvY29yZS9z
+          cmMvY29tL3VuY2l2L2xvZ2ljL21hcC9tYXB1bml0L1RyYWRlUm91dGVzLmt0CkBAIC0wLDAgKzEs
+          ODQgQEAKK3BhY2thZ2UgY29tLnVuY2l2LmxvZ2ljLm1hcC5tYXB1bml0CisKK2ltcG9ydCBjb20u
+          dW5jaXYubG9naWMuY2l0eS5DaXR5CitpbXBvcnQgY29tLnVuY2l2LmxvZ2ljLmNpdmlsaXphdGlv
+          bi5Ob3RpZmljYXRpb25DYXRlZ29yeQoraW1wb3J0IGNvbS51bmNpdi5sb2dpYy5tYXAuSGV4Q29v
+          cmQKK2ltcG9ydCBjb20udW5jaXYubG9naWMubWFwLnRpbGUuVGlsZQoraW1wb3J0IHlhaXJtMjEw
+          LnB1cml0eS5hbm5vdGF0aW9ucy5SZWFkb25seQorCisvKiogVHJhZGUgdW5pdHMgdHJhdmVsIGJh
+          Y2sgYW5kIGZvcnRoIGJldHdlZW4gdHdvIGNpdGllcy4KKyAqICBTdGF0ZSBpcyBzdG9yZWQgaW4g
+          W01hcFVuaXQuYWN0aW9uXSBhcyAiVHJhZGUgaG9tZVggaG9tZVkgZGVzdFggZGVzdFkgbGVnIiwg
+          c28gaXQgc3Vydml2ZXMgc2F2aW5nLiAqLworb2JqZWN0IFRyYWRlUm91dGVzIHsKKyAgICBwcml2
+          YXRlIGNvbnN0IHZhbCBQUkVGSVggPSAiVHJhZGUgIgorICAgIHByaXZhdGUgY29uc3QgdmFsIExB
+          TkRfUkFOR0UgPSAxMAorICAgIHByaXZhdGUgY29uc3QgdmFsIFNFQV9SQU5HRSA9IDIwCisKKyAg
+          ICBAUmVhZG9ubHkKKyAgICBmdW4gaXNUcmFkZVVuaXQodW5pdDogTWFwVW5pdCkgPSB1bml0LmJh
+          c2VVbml0Lmhhc1RhZ1VuaXF1ZSgiVHJhZGUgVW5pdCIpCisKKyAgICBAUmVhZG9ubHkKKyAgICBm
+          dW4gaXNUcmFkaW5nKHVuaXQ6IE1hcFVuaXQpID0gdW5pdC5hY3Rpb24/LnN0YXJ0c1dpdGgoUFJF
+          RklYKSA9PSB0cnVlCisKKyAgICAvKiogVGhlIG93biBjaXR5IHRoaXMgdW5pdCBpcyBpbiBvciBu
+          ZXh0IHRvIC0gYSByb3V0ZSBjYW4gb25seSBzdGFydCB0aGVyZSAqLworICAgIGZ1biBnZXRIb21l
+          Q2l0eSh1bml0OiBNYXBVbml0KTogQ2l0eT8gPSB1bml0LmNpdi5jaXRpZXMKKyAgICAgICAgLmZp
+          bHRlciB7IGl0LmdldENlbnRlclRpbGUoKS5hZXJpYWxEaXN0YW5jZVRvKHVuaXQuZ2V0VGlsZSgp
+          KSA8PSAxIH0KKyAgICAgICAgLm1pbkJ5T3JOdWxsIHsgaXQuZ2V0Q2VudGVyVGlsZSgpLmFlcmlh
+          bERpc3RhbmNlVG8odW5pdC5nZXRUaWxlKCkpIH0KKworICAgIGZ1biBnZXREZXN0aW5hdGlvbnMo
+          dW5pdDogTWFwVW5pdCk6IExpc3Q8Q2l0eT4geworICAgICAgICB2YWwgaG9tZSA9IGdldEhvbWVD
+          aXR5KHVuaXQpID86IHJldHVybiBlbXB0eUxpc3QoKQorICAgICAgICB2YWwgcmFuZ2UgPSBpZiAo
+          dW5pdC5iYXNlVW5pdC5pc1dhdGVyVW5pdCkgU0VBX1JBTkdFIGVsc2UgTEFORF9SQU5HRQorICAg
+          ICAgICB2YWwgY2l2cyA9IHNlcXVlbmNlT2YodW5pdC5jaXYpICsgdW5pdC5jaXYuZ2V0S25vd25D
+          aXZzKCkuZmlsdGVyIHsgIXVuaXQuY2l2LmlzQXRXYXJXaXRoKGl0KSB9CisgICAgICAgIHJldHVy
+          biBjaXZzLmZsYXRNYXAgeyBpdC5jaXRpZXMuYXNTZXF1ZW5jZSgpIH0KKyAgICAgICAgICAgIC5m
+          aWx0ZXIgeyBpdCAhPT0gaG9tZSAmJiB1bml0LmNpdi5oYXNFeHBsb3JlZChpdC5nZXRDZW50ZXJU
+          aWxlKCkpIH0KKyAgICAgICAgICAgIC5maWx0ZXIgeyBob21lLmdldENlbnRlclRpbGUoKS5hZXJp
+          YWxEaXN0YW5jZVRvKGl0LmdldENlbnRlclRpbGUoKSkgPD0gcmFuZ2UgfQorICAgICAgICAgICAg
+          LmZpbHRlciB7IGlzQXQodW5pdCwgaXQuZ2V0Q2VudGVyVGlsZSgpKSB8fCBmaW5kU3RvcCh1bml0
+          LCBpdC5nZXRDZW50ZXJUaWxlKCkpICE9IG51bGwgfQorICAgICAgICAgICAgLnRvTGlzdCgpCisg
+          ICAgfQorCisgICAgZnVuIHN0YXJ0KHVuaXQ6IE1hcFVuaXQsIGRlc3RpbmF0aW9uOiBDaXR5KSB7
+          CisgICAgICAgIHZhbCBob21lID0gZ2V0SG9tZUNpdHkodW5pdCkgPzogcmV0dXJuCisgICAgICAg
+          IHZhbCBmcm9tID0gaG9tZS5nZXRDZW50ZXJUaWxlKCkucG9zaXRpb24KKyAgICAgICAgdmFsIHRv
+          ID0gZGVzdGluYXRpb24uZ2V0Q2VudGVyVGlsZSgpLnBvc2l0aW9uCisgICAgICAgIHVuaXQuYWN0
+          aW9uID0gIiRQUkVGSVgke2Zyb20ueH0gJHtmcm9tLnl9ICR7dG8ueH0gJHt0by55fSAwIgorICAg
+          ICAgICB1bml0LmRvQWN0aW9uKCkKKyAgICB9CisKKyAgICBmdW4gc3RvcCh1bml0OiBNYXBVbml0
+          KSB7CisgICAgICAgIHVuaXQuYWN0aW9uID0gbnVsbAorICAgIH0KKworICAgIHByaXZhdGUgZnVu
+          IGlzQXQodW5pdDogTWFwVW5pdCwgY2l0eVRpbGU6IFRpbGUpID0gY2l0eVRpbGUuYWVyaWFsRGlz
+          dGFuY2VUbyh1bml0LmdldFRpbGUoKSkgPD0gMQorCisgICAgLyoqIENpdmlsaWFucyBjYW4ndCBl
+          bnRlciBmb3JlaWduIGNpdGllcywgc28gdW5pdHMgc3RvcCBvbiBhIHRpbGUgbmV4dCB0byB0aGUg
+          Y2l0eSAqLworICAgIHByaXZhdGUgZnVuIGZpbmRTdG9wKHVuaXQ6IE1hcFVuaXQsIGNpdHlUaWxl
+          OiBUaWxlKTogVGlsZT8gPSBjaXR5VGlsZS5uZWlnaGJvcnMKKyAgICAgICAgLmZpbHRlciB7IHVu
+          aXQubW92ZW1lbnQuY2FuTW92ZVRvKGl0KSB9CisgICAgICAgIC5zb3J0ZWRCeSB7IGl0LmFlcmlh
+          bERpc3RhbmNlVG8odW5pdC5nZXRUaWxlKCkpIH0KKyAgICAgICAgLmZpcnN0T3JOdWxsIHsgdW5p
+          dC5tb3ZlbWVudC5jYW5SZWFjaChpdCkgfQorCisgICAgZnVuIG1vdmUodW5pdDogTWFwVW5pdCkg
+          eworICAgICAgICB2YWwgcGFydHMgPSB1bml0LmFjdGlvbiEhLnJlbW92ZVByZWZpeChQUkVGSVgp
+          LnNwbGl0KCIgIikubWFwIHsgaXQudG9JbnQoKSB9CisgICAgICAgIHZhbCB0aWxlTWFwID0gdW5p
+          dC5jaXYuZ2FtZUluZm8udGlsZU1hcAorICAgICAgICB2YWwgaG9tZSA9IHRpbGVNYXBbSGV4Q29v
+          cmQub2YocGFydHNbMF0sIHBhcnRzWzFdKV0KKyAgICAgICAgdmFsIGRlc3RpbmF0aW9uID0gdGls
+          ZU1hcFtIZXhDb29yZC5vZihwYXJ0c1syXSwgcGFydHNbM10pXQorICAgICAgICB2YWwgaG9tZUNp
+          dHkgPSBob21lLmdldENpdHkoKQorICAgICAgICB2YWwgZGVzdGluYXRpb25DaXR5ID0gZGVzdGlu
+          YXRpb24uZ2V0Q2l0eSgpCisKKyAgICAgICAgaWYgKGhvbWVDaXR5ID09IG51bGwgfHwgaG9tZUNp
+          dHkuY2l2ICE9IHVuaXQuY2l2CisgICAgICAgICAgICAgICAgfHwgZGVzdGluYXRpb25DaXR5ID09
+          IG51bGwgfHwgdW5pdC5jaXYuaXNBdFdhcldpdGgoZGVzdGluYXRpb25DaXR5LmNpdikpIHsKKyAg
+          ICAgICAgICAgIHVuaXQuYWN0aW9uID0gbnVsbAorICAgICAgICAgICAgdW5pdC5jaXYuYWRkTm90
+          aWZpY2F0aW9uKCJUcmFkZSByb3V0ZSBvZiBvdXIgWyR7dW5pdC5uYW1lfV0gd2FzIGN1dCBvZmYh
+          IiwKKyAgICAgICAgICAgICAgICB1bml0LmdldFRpbGUoKS5wb3NpdGlvbiwgTm90aWZpY2F0aW9u
+          Q2F0ZWdvcnkuVHJhZGUsIHVuaXQubmFtZSkKKyAgICAgICAgICAgIHJldHVybgorICAgICAgICB9
+          CisKKyAgICAgICAgdmFyIGxlZyA9IHBhcnRzWzRdCisgICAgICAgIHZhbCB0YXJnZXQgPSBpZiAo
+          bGVnID09IDApIGRlc3RpbmF0aW9uIGVsc2UgaG9tZQorICAgICAgICBpZiAoIWlzQXQodW5pdCwg
+          dGFyZ2V0KSkgeworICAgICAgICAgICAgdmFsIHN0b3BUaWxlID0gZmluZFN0b3AodW5pdCwgdGFy
+          Z2V0KSA/OiByZXR1cm4gLy8gYmxvY2tlZCwgdHJ5IGFnYWluIG5leHQgdHVybgorICAgICAgICAg
+          ICAgdW5pdC5tb3ZlbWVudC5oZWFkVG93YXJkcyhzdG9wVGlsZSkKKyAgICAgICAgfQorICAgICAg
+          ICBpZiAodW5pdC5pc0Rlc3Ryb3llZCB8fCAhaXNUcmFkaW5nKHVuaXQpKSByZXR1cm4KKyAgICAg
+          ICAgaWYgKGlzQXQodW5pdCwgdGFyZ2V0KSkgbGVnID0gMSAtIGxlZworICAgICAgICB1bml0LmFj
+          dGlvbiA9ICIkUFJFRklYJHtwYXJ0c1swXX0gJHtwYXJ0c1sxXX0gJHtwYXJ0c1syXX0gJHtwYXJ0
+          c1szXX0gJGxlZyIKKyAgICB9Cit9CmRpZmYgLS1naXQgYS9jb3JlL3NyYy9jb20vdW5jaXYvdWkv
+          c2NyZWVucy93b3JsZHNjcmVlbi91bml0L2FjdGlvbnMvVWlPbmx5VW5pdEFjdGlvbnMua3QgYi9j
+          b3JlL3NyYy9jb20vdW5jaXYvdWkvc2NyZWVucy93b3JsZHNjcmVlbi91bml0L2FjdGlvbnMvVWlP
+          bmx5VW5pdEFjdGlvbnMua3QKaW5kZXggODZjMDVkYi4uOGQ1YjEwNiAxMDA2NDQKLS0tIGEvY29y
+          ZS9zcmMvY29tL3VuY2l2L3VpL3NjcmVlbnMvd29ybGRzY3JlZW4vdW5pdC9hY3Rpb25zL1VpT25s
+          eVVuaXRBY3Rpb25zLmt0CisrKyBiL2NvcmUvc3JjL2NvbS91bmNpdi91aS9zY3JlZW5zL3dvcmxk
+          c2NyZWVuL3VuaXQvYWN0aW9ucy9VaU9ubHlVbml0QWN0aW9ucy5rdApAQCAtMyw2ICszLDkgQEAg
+          cGFja2FnZSBjb20udW5jaXYudWkuc2NyZWVucy53b3JsZHNjcmVlbi51bml0LmFjdGlvbnMKIGlt
+          cG9ydCBjb20udW5jaXYuQ29uc3RhbnRzCiBpbXBvcnQgY29tLnVuY2l2LkdVSQogaW1wb3J0IGNv
+          bS51bmNpdi5VbmNpdkdhbWUKK2ltcG9ydCBjb20udW5jaXYubG9naWMubWFwLm1hcHVuaXQuTWFw
+          VW5pdAoraW1wb3J0IGNvbS51bmNpdi5sb2dpYy5tYXAubWFwdW5pdC5UcmFkZVJvdXRlcworaW1w
+          b3J0IGNvbS51bmNpdi51aS5wb3B1cHMuUG9wdXAKIGltcG9ydCBjb20udW5jaXYubG9naWMuYXV0
+          b21hdGlvbi5jaXZpbGl6YXRpb24uTmV4dFR1cm5BdXRvbWF0aW9uCiBpbXBvcnQgY29tLnVuY2l2
+          LmxvZ2ljLm1hcC5tYXB1bml0LmFjdGlvbnMuVW5pdEFjdGlvbk1vZGlmaWVycy5nZXRVc2VGcmVx
+          dWVuY3kKIGltcG9ydCBjb20udW5jaXYubG9naWMubWFwLnRpbGUuUm9hZFN0YXR1cwpAQCAtMzAs
+          MTAgKzMzLDQxIEBAIG9iamVjdCBVaU9ubHlVbml0QWN0aW9ucyB7CiAgICAgICAgICAgICBnZXRQ
+          cm9tb3RlQWN0aW9uKHVuaXQpLAogICAgICAgICAgICAgZ2V0U2hvd1VuaXREZXN0aW5hdGlvbkFj
+          dGlvbih1bml0KSwKICAgICAgICAgICAgIGdldFN3YXBBY3Rpb24odW5pdCksCi0gICAgICAgICAg
+          ICBnZXREaXNiYW5kQWN0aW9uKHVuaXQpCisgICAgICAgICAgICBnZXREaXNiYW5kQWN0aW9uKHVu
+          aXQpLAorICAgICAgICAgICAgZ2V0VHJhZGVBY3Rpb24odW5pdCkKICAgICAgICAgKS5maWx0ZXJO
+          b3ROdWxsKCkKICAgICB9CiAKKyAgICBwcml2YXRlIGZ1biBnZXRUcmFkZUFjdGlvbih2aWV3OiBN
+          YXBVbml0Vmlldyk6IFVpVW5pdEFjdGlvbj8geworICAgICAgICB2YWwgdW5pdCA9IHZpZXcuZ2V0
+          VW5pdCgpCisgICAgICAgIGlmICghVHJhZGVSb3V0ZXMuaXNUcmFkZVVuaXQodW5pdCkpIHJldHVy
+          biBudWxsCisgICAgICAgIGlmIChUcmFkZVJvdXRlcy5pc1RyYWRpbmcodW5pdCkpCisgICAgICAg
+          ICAgICByZXR1cm4gVWlVbml0QWN0aW9uKFVpVW5pdEFjdGlvblR5cGUuU3RvcFRyYWRlUm91dGUp
+          IHsKKyAgICAgICAgICAgICAgICBUcmFkZVJvdXRlcy5zdG9wKHVuaXQpCisgICAgICAgICAgICAg
+          ICAgR1VJLmdldFdvcmxkU2NyZWVuKCkuc2hvdWxkVXBkYXRlID0gdHJ1ZQorICAgICAgICAgICAg
+          fQorICAgICAgICB2YWwgY2FuU3RhcnQgPSB2aWV3Lmhhc01vdmVtZW50KCkgJiYgVHJhZGVSb3V0
+          ZXMuZ2V0SG9tZUNpdHkodW5pdCkgIT0gbnVsbAorICAgICAgICByZXR1cm4gVWlVbml0QWN0aW9u
+          KFVpVW5pdEFjdGlvblR5cGUuU3RhcnRUcmFkZVJvdXRlLAorICAgICAgICAgICAgYWN0aW9uID0g
+          eyBvcGVuVHJhZGVQb3B1cCh1bml0KSB9LnRha2VJZiB7IGNhblN0YXJ0IH0KKyAgICAgICAgKQor
+          ICAgIH0KKworICAgIHByaXZhdGUgZnVuIG9wZW5UcmFkZVBvcHVwKHVuaXQ6IE1hcFVuaXQpIHsK
+          KyAgICAgICAgdmFsIHdvcmxkU2NyZWVuID0gR1VJLmdldFdvcmxkU2NyZWVuKCkKKyAgICAgICAg
+          dmFsIHBvcHVwID0gUG9wdXAod29ybGRTY3JlZW4pCisgICAgICAgIHZhbCBkZXN0aW5hdGlvbnMg
+          PSBUcmFkZVJvdXRlcy5nZXREZXN0aW5hdGlvbnModW5pdCkKKyAgICAgICAgcG9wdXAuYWRkR29v
+          ZFNpemVkTGFiZWwoaWYgKGRlc3RpbmF0aW9ucy5pc0VtcHR5KCkpICJObyBjaXR5IGluIHJhbmdl
+          IiBlbHNlICJDaG9vc2UgZGVzdGluYXRpb24iKS5yb3coKQorICAgICAgICBmb3IgKGNpdHkgaW4g
+          ZGVzdGluYXRpb25zKSB7CisgICAgICAgICAgICBwb3B1cC5hZGRCdXR0b24oIlske2NpdHkubmFt
+          ZX1dIC0gWyR7Y2l0eS5jaXYuY2l2TmFtZX1dIikgeworICAgICAgICAgICAgICAgIFRyYWRlUm91
+          dGVzLnN0YXJ0KHVuaXQsIGNpdHkpCisgICAgICAgICAgICAgICAgcG9wdXAuY2xvc2UoKQorICAg
+          ICAgICAgICAgICAgIHdvcmxkU2NyZWVuLnNob3VsZFVwZGF0ZSA9IHRydWUKKyAgICAgICAgICAg
+          IH0ucm93KCkKKyAgICAgICAgfQorICAgICAgICBwb3B1cC5hZGRDbG9zZUJ1dHRvbigpCisgICAg
+          ICAgIHBvcHVwLm9wZW4oKQorICAgIH0KKwogICAgIHByaXZhdGUgZnVuIGdldERpc2JhbmRBY3Rp
+          b24odW5pdDogTWFwVW5pdFZpZXcpOiBVaVVuaXRBY3Rpb24gewogICAgICAgICB2YWwgcXVlc3Rp
+          b24gPSBpZiAodW5pdC5nZXRUaWxlKCkuZ2V0T3duZXIoKSA9PSB1bml0LmNpdigpKQogICAgICAg
+          ICAgICAgIkRpc2JhbmQgdGhpcyB1bml0IGZvciBbJHt1bml0LmdldEJhc2VVbml0KCkuZ2V0RGlz
+          YmFuZEdvbGQodW5pdC5jaXYoKS5nZXRDaXYoKSl9XSBnb2xkPyIKZGlmZiAtLWdpdCBhL2NvcmUv
+          c3JjL2NvbS91bmNpdi91aS9zY3JlZW5zL3dvcmxkc2NyZWVuL3VuaXQvYWN0aW9ucy9VaVVuaXRB
+          Y3Rpb24ua3QgYi9jb3JlL3NyYy9jb20vdW5jaXYvdWkvc2NyZWVucy93b3JsZHNjcmVlbi91bml0
+          L2FjdGlvbnMvVWlVbml0QWN0aW9uLmt0CmluZGV4IDYxZTgwNjIuLjYzNDcwNTcgMTAwNjQ0Ci0t
+          LSBhL2NvcmUvc3JjL2NvbS91bmNpdi91aS9zY3JlZW5zL3dvcmxkc2NyZWVuL3VuaXQvYWN0aW9u
+          cy9VaVVuaXRBY3Rpb24ua3QKKysrIGIvY29yZS9zcmMvY29tL3VuY2l2L3VpL3NjcmVlbnMvd29y
+          bGRzY3JlZW4vdW5pdC9hY3Rpb25zL1VpVW5pdEFjdGlvbi5rdApAQCAtMTkxLDYgKzE5MSw4IEBA
+          IGVudW0gY2xhc3MgVWlVbml0QWN0aW9uVHlwZSBwcml2YXRlIGNvbnN0cnVjdG9yKAogICAgIEFp
+          clN3ZWVwKFVuaXRBY3Rpb25UeXBlLkFpclN3ZWVwLCBwb3J0cmFpdCgiQWlyU3dlZXAiKSwgZmFs
+          c2UsIHVzZUZyZXF1ZW5jeSA9IDkwZiksCiAgICAgU2V0VXAoVW5pdEFjdGlvblR5cGUuU2V0VXAs
+          IHBvcnRyYWl0KCJTZXRVcCIpLCBmYWxzZSwgVW5jaXZTb3VuZC5TZXR1cCwgdXNlRnJlcXVlbmN5
+          ID0gODVmKSwKICAgICBGb3VuZENpdHkoVW5pdEFjdGlvblR5cGUuRm91bmRDaXR5LCBwb3J0cmFp
+          dCgiRm91bmRDaXR5IiksIHVuY2l2U291bmQgPSBVbmNpdlNvdW5kLkNoaW1lcywgdXNlRnJlcXVl
+          bmN5ID0gODBmKSwKKyAgICBTdGFydFRyYWRlUm91dGUoIlN0YXJ0IHRyYWRlIHJvdXRlIiwgcG9y
+          dHJhaXQoIkF1dG9tYXRlIiksIGZhbHNlLCB1c2VGcmVxdWVuY3kgPSA5MGYpLAorICAgIFN0b3BU
+          cmFkZVJvdXRlKCJTdG9wIHRyYWRlIHJvdXRlIiwgcG9ydHJhaXQoIlN0b3AiKSwgZmFsc2UsIHVz
+          ZUZyZXF1ZW5jeSA9IDgwZiksCiAgICAgQ29uc3RydWN0SW1wcm92ZW1lbnQoIkNvbnN0cnVjdCBp
+          bXByb3ZlbWVudCIsIHBvcnRyYWl0KCJDb25zdHJ1Y3RJbXByb3ZlbWVudCIpLCBmYWxzZSwgdXNl
+          RnJlcXVlbmN5ID0gODVmKSwKICAgICBSZXBhaXIoVW5pdEFjdGlvblR5cGUuUmVwYWlyLCBwb3J0
+          cmFpdCgiUmVwYWlyIiksIHVuY2l2U291bmQgPSBVbmNpdlNvdW5kLkNvbnN0cnVjdGlvbiwgdXNl
+          RnJlcXVlbmN5ID0gOTBmKSwKICAgICBDcmVhdGVJbXByb3ZlbWVudChVbml0QWN0aW9uVHlwZS5D
+          cmVhdGVJbXByb3ZlbWVudCwgbnVsbCwgZmFsc2UsIFVuY2l2U291bmQuQ2hpbWVzLCB1c2VGcmVx
+          dWVuY3kgPSA4NWYpIHsK
+          EOF
+          git apply ../trade.patch
+      - uses: actions/setup-java@v5.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v6.4.1
+      - name: Bangun APK
+        run: cd src && chmod +x gradlew && ./gradlew :android:assembleDebug
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: Unciv-Dagang-APK
+          path: src/android/build/outputs/apk/debug/*.apk
