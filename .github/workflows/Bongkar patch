@@ -1,0 +1,23 @@
+name: Bongkar trade.patch
+on:
+  workflow_dispatch:
+jobs:
+  bongkar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bongkar isi patch dari build.yml
+        run: |
+          awk '/base64 -d <<'\''EOF'\'' \| gunzip > \.\.\/trade\.patch/{flag=1; next} /^[[:space:]]*EOF[[:space:]]*$/{flag=0} flag' build.yml \
+            | sed 's/^[[:space:]]*//' \
+            | base64 -d \
+            | gunzip > trade.patch
+          git apply --stat trade.patch > daftar-file.txt || true
+          head -n 200 trade.patch > cuplikan-patch.txt || true
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: Hasil-Bongkar-Patch
+          path: |
+            trade.patch
+            daftar-file.txt
+            cuplikan-patch.txt
