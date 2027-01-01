@@ -719,17 +719,11 @@ jobs:
 
           helper = Path("core/src/com/unciv/ui/screens/overviewscreen/UnitOverviewTabHelpers.kt")
           source = helper.read_text()
-          import_line = "import com.unciv.view.canBuildCurrentImprovement"
-          if "import com.unciv.logic.map.mapunit.TradeRoutes" not in source:
-              if import_line not in source:
-                  raise SystemExit("Import anchor tidak ditemukan di UnitOverviewTabHelpers.kt")
-              source = source.replace(import_line, "import com.unciv.logic.map.mapunit.TradeRoutes\n" + import_line, 1)
-
-          old = '        return when {\n            unit.action == null -> workerText\n            unit.action?.startsWith("Trade ") == true -> "On Trade"'
-          new = '        return when {\n            TradeRoutes.isTrading(unit.getUnit()) -> "On Trade"\n            unit.action == null -> workerText'
+          old = '        return when {\n            unit.action == null -> workerText'
+          new = '        return when {\n            unit.action?.startsWith("Trade ") == true -> "On Trade"\n            unit.action == null -> workerText'
           if old in source:
               source = source.replace(old, new, 1)
-          elif 'TradeRoutes.isTrading(unit.getUnit()) -> "On Trade"' not in source:
+          elif 'unit.action?.startsWith("Trade ") == true -> "On Trade"' not in source:
               raise SystemExit("Blok getActionText tidak cocok; perubahan dihentikan agar file tidak rusak")
           helper.write_text(source)
 
