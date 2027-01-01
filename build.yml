@@ -713,6 +713,31 @@ jobs:
           uoFFodnt3lZnj5s9++3s7+/fBU/+X1CieNwVzwEA
           EOF
           git apply ../trade.patch
+          # Perbaikan tampilan Action dan validasi tombol Sleep unit dagang
+          python3 - <<'PY'
+          from pathlib import Path
+
+          helper = Path("core/src/com/unciv/ui/screens/overviewscreen/UnitOverviewTabHelpers.kt")
+          source = helper.read_text()
+          import_line = "import com.unciv.view.canBuildCurrentImprovement"
+          if "import com.unciv.logic.map.mapunit.TradeRoutes" not in source:
+              if import_line not in source:
+                  raise SystemExit("Import anchor tidak ditemukan di UnitOverviewTabHelpers.kt")
+              source = source.replace(import_line, "import com.unciv.logic.map.mapunit.TradeRoutes\n" + import_line, 1)
+
+          old = '        return when {\n            unit.action == null -> workerText\n            unit.action?.startsWith("Trade ") == true -> "On Trade"'
+          new = '        return when {\n            TradeRoutes.isTrading(unit.getUnit()) -> "On Trade"\n            unit.action == null -> workerText'
+          if old in source:
+              source = source.replace(old, new, 1)
+          elif 'TradeRoutes.isTrading(unit.getUnit()) -> "On Trade"' not in source:
+              raise SystemExit("Blok getActionText tidak cocok; perubahan dihentikan agar file tidak rusak")
+          helper.write_text(source)
+
+          actions = Path("core/src/com/unciv/logic/map/mapunit/actions/UnitActions.kt")
+          source = actions.read_text()
+          if "An unused trade unit can be put to sleep" not in source or "UnitActionType.Sleep" not in source:
+              raise SystemExit("Aksi Sleep unit dagang tidak ditemukan; perubahan dihentikan agar file tidak rusak")
+          PY
       - uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
